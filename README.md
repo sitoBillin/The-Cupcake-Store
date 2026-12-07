@@ -49,7 +49,7 @@ Si falla la conexión con `localhost`, prueba `127.0.0.1` en la URL base.
 
 ## Despliegue y login con Google
 
-Desplegada, la app la sirve `server/server.mjs` (Node 24, sin dependencias). El `Dockerfile` construye `dist/` y arranca ese servidor como usuario `node` en el puerto 8080.
+Desplegada, la app la sirve `server/server.mjs` (Node 24, sin dependencias). El `Dockerfile` usa `node:24.21.0-alpine` —`24.22.0-alpine` no está en Docker Hub—, construye `dist/` y arranca ese servidor como usuario `node` en el puerto 8080. En el clúster de dev el release va en el namespace `system-chartmuseum`, junto a ChartMuseum, y `CHARTMUSEUM_BASE_URL` es `http://chartmuseum:8080`. El hostname previsto es `https://cupcake.dev.k8s.billin.net`.
 
 El servidor hace lo mismo que el login de Google de Grafana, más la comprobación de grupo que Tortilla hace para Gofrera:
 
